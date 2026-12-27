@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
+import { Analytics } from "@vercel/analytics/react";
 import Experience from "./components/Experience.jsx";
 import SideBar from "./UI/SideBar.jsx";
 import { CELL, DEPTH_CELLS, WIDTH_CELLS, GRID_SUBDIVISIONS } from "./data/Constants.js";
@@ -126,9 +127,14 @@ export default function App() {
     }
   }
 
-  return <DesignEditor key={active.id} design={active} onSave={saveLayout}>
-    <DesignMenu library={library} onAction={manageDesign} saveError={saveError} onRetry={() => commit(latest.current)} />
-  </DesignEditor>;
+  return (
+    <>
+      <DesignEditor key={active.id} design={active} onSave={saveLayout}>
+        <DesignMenu library={library} onAction={manageDesign} saveError={saveError} onRetry={() => commit(latest.current)} />
+      </DesignEditor>
+      <Analytics />
+    </>
+  );
 }
 
 function DesignEditor({ design, onSave, children }) {
